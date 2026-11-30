@@ -2,7 +2,10 @@
   {
     "code": "SD-001",
     "name": "Software Developer",
+    "category": "Engineering & Technology",
     "description": "Design, develop, test, and maintain software applications and systems to meet user needs and business requirements.",
+    "recommended10Plus2Stream": "Science (PCM) or Any Stream with Mathematics / Computer Science",
+    "whoItSuits": "Students who enjoy logical puzzles, building apps or games, writing code, and breaking down complex problems into step-by-step solutions.",
     "requiredSkills": [
       "C# or Java Programming",
       "Python Scripting",
@@ -11,6 +14,18 @@
       "Unit Testing",
       "SQL and Database Integration"
     ],
+    "entranceExams": [
+      "JEE Main & JEE Advanced (for IITs, NITs, IIITs)",
+      "CUET-UG (for Central University B.Sc./BCA programmes)",
+      "State Engineering CETs (MHT-CET, KCET, WBJEE)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Mathematics and Computer Science (or Physics, Chemistry, Maths)",
+      "B.Tech / B.E. in Computer Science or IT (4 years), or BCA / B.Sc. Computer Science (3–4 years)",
+      "Hands-on coding projects, internships, and optional MCA / M.Tech specialization"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12 for entry-level roles (or 1–2 years via Polytechnic Diploma + skill projects)",
+    "outlookSummary": "Strong long-term demand across technology companies, banking, healthcare, and startups, with flexible paths into product engineering or entrepreneurship.",
     "recommendedCertifications": [
       "Microsoft Certified: Azure Developer Associate",
       "Oracle Certified Professional: Java SE 21 Developer"
@@ -20,12 +35,41 @@
       "Microservices Architecture",
       "CI/CD Pipelines",
       "Agile and Scrum Methodologies"
+    ],
+    "learningResources": [
+      {
+        "title": "NPTEL Programming & Computer Science Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "SWAYAM Coding & Software Engineering Modules",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "Khan Academy Computing & Programming Foundations",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "Microsoft Learn Developer Certifications",
+        "provider": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/certifications/",
+        "resourceType": "Certification Guide"
+      }
     ]
   },
   {
     "code": "DA-002",
     "name": "Data Analyst",
+    "category": "Engineering & Technology",
     "description": "Analyze complex datasets to extract actionable insights, create visualizations, and support strategic business decisions.",
+    "recommended10Plus2Stream": "Science (PCM) or Commerce with Mathematics / Applied Mathematics",
+    "whoItSuits": "Students who like spotting patterns in numbers, working with charts and spreadsheets, asking 'why' behind trends, and explaining findings clearly.",
     "requiredSkills": [
       "SQL Querying",
       "Python or R Programming",
@@ -34,6 +78,18 @@
       "Data Cleaning and Wrangling",
       "Excel/Spreadsheets"
     ],
+    "entranceExams": [
+      "CUET-UG (B.Sc. Statistics / Mathematics / Data Science)",
+      "JEE Main / State CETs (for B.Tech Data Science)",
+      "IIT Madras BS Degree Qualifier (online/hybrid route)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Mathematics or Applied Mathematics",
+      "B.Sc. in Statistics / Mathematics / Data Science, B.Com (Analytics), or B.Tech",
+      "Portfolio of real-world datasets, dashboards, and SQL/Python case studies"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "High demand across e-commerce, public policy, finance, sports, and healthcare as organizations rely on evidence-based decision making.",
     "recommendedCertifications": [
       "Google Data Analytics Professional Certificate",
       "Microsoft Certified: Power BI Data Analyst Associate"
@@ -43,12 +99,41 @@
       "Data Warehousing Concepts",
       "Machine Learning Basics for Analytics",
       "Business Intelligence (BI) Strategy"
+    ],
+    "learningResources": [
+      {
+        "title": "Khan Academy Statistics & Probability",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "NPTEL Data Science & Statistics Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "Google Data Analytics Career Certificate Info",
+        "provider": "Google Career Certificates",
+        "url": "https://grow.google/certificates/",
+        "resourceType": "Certification Guide"
+      },
+      {
+        "title": "NCERT Class 11–12 Mathematics & Statistics Textbooks",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      }
     ]
   },
   {
     "code": "CS-003",
     "name": "Cybersecurity Analyst",
+    "category": "Engineering & Technology",
     "description": "Monitor networks for security breaches, investigate incidents, and implement measures to protect organizational data and systems.",
+    "recommended10Plus2Stream": "Science (PCM) or Any Stream with Computer Science / IT",
+    "whoItSuits": "Curious, detail-oriented students who enjoy detective work, understanding how networks function, and protecting people from digital fraud.",
     "requiredSkills": [
       "Network Security",
       "Threat Intelligence",
@@ -57,6 +142,18 @@
       "Vulnerability Assessment",
       "Scripting (Python/Bash)"
     ],
+    "entranceExams": [
+      "JEE Main / State Engineering CETs",
+      "CUET-UG (B.Sc. Computer Science / Cybersecurity)",
+      "National Forensic Sciences University (NFSU) Entrance"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Computer Science / Informatics Practices and Mathematics",
+      "B.Tech in Cybersecurity / Computer Science or B.Sc. / BCA in Cybersecurity",
+      "Security lab practice, ethical hacking fundamentals, and entry-level security certifications"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "Rapidly growing field in government digital infrastructure, banking, defence, and cloud enterprises due to rising cyber threats.",
     "recommendedCertifications": [
       "CompTIA Security+",
       "Certified Information Systems Security Professional (CISSP)"
@@ -66,12 +163,35 @@
       "Cryptography Fundamentals",
       "Zero Trust Architecture",
       "Digital Forensics"
+    ],
+    "learningResources": [
+      {
+        "title": "SWAYAM Cyber Security & Digital Forensics Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "NPTEL Information Security & Cryptography",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "CompTIA Security Certification Pathways",
+        "provider": "CompTIA",
+        "url": "https://www.comptia.org/certifications",
+        "resourceType": "Certification Guide"
+      }
     ]
   },
   {
     "code": "CE-004",
     "name": "Cloud Engineer",
+    "category": "Engineering & Technology",
     "description": "Design, deploy, and manage scalable cloud infrastructure and services to support enterprise applications and workloads.",
+    "recommended10Plus2Stream": "Science (PCM) or Diploma in Computer / IT Engineering",
+    "whoItSuits": "Students interested in how large websites and apps stay online for millions of users through automation, servers, and distributed systems.",
     "requiredSkills": [
       "AWS/Azure/GCP Platforms",
       "Infrastructure as Code (Terraform)",
@@ -80,6 +200,18 @@
       "CI/CD Integration",
       "Linux Administration"
     ],
+    "entranceExams": [
+      "JEE Main / State Engineering CETs",
+      "CUET-UG (BCA / B.Sc. IT)",
+      "State Polytechnic Entrance Tests"
+    ],
+    "educationPathways": [
+      "Class 11–12 with PCM / Computer Science (or Class 10 + 3-year Diploma in IT)",
+      "B.Tech / B.E. in Computer Science / IT or BCA with Linux and networking foundations",
+      "Hands-on cloud sandbox labs and associate-level cloud architecture credentials"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "Core backbone role for modern digital businesses, SaaS platforms, and e-governance services with strong growth into DevOps and SRE.",
     "recommendedCertifications": [
       "AWS Certified Solutions Architect - Associate",
       "Microsoft Certified: Azure Administrator Associate"
@@ -89,12 +221,35 @@
       "Cloud Security Best Practices",
       "Cost Optimization Strategies",
       "Site Reliability Engineering (SRE)"
+    ],
+    "learningResources": [
+      {
+        "title": "NPTEL Cloud Computing Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "AWS Training and Certification",
+        "provider": "Amazon Web Services",
+        "url": "https://aws.amazon.com/training/",
+        "resourceType": "Cloud Training"
+      },
+      {
+        "title": "Microsoft Learn Cloud Administration",
+        "provider": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/certifications/",
+        "resourceType": "Certification Guide"
+      }
     ]
   },
   {
     "code": "NA-005",
     "name": "Network Administrator",
+    "category": "Engineering & Technology",
     "description": "Install, configure, and maintain local area networks (LANs), wide area networks (WANs), and network segments.",
+    "recommended10Plus2Stream": "Science (PCM) or Vocational IT / Polytechnic Diploma after Class 10",
+    "whoItSuits": "Practical problem-solvers who enjoy working with routers, cables, Wi-Fi infrastructure, and keeping school, office, or telecom networks reliable.",
     "requiredSkills": [
       "Routing and Switching",
       "TCP/IP Protocol Suite",
@@ -103,6 +258,18 @@
       "Firewall Management",
       "Packet Analysis (Wireshark)"
     ],
+    "entranceExams": [
+      "State Polytechnic Entrance Exams (after Class 10 or 12)",
+      "JEE Main / State CETs",
+      "CUET-UG (B.Sc. IT / Electronics)"
+    ],
+    "educationPathways": [
+      "Class 10 + 3-year Diploma in Computer / Electronics & Communication, or Class 12 PCM",
+      "B.Tech / B.Sc. IT / BCA with hands-on networking lab practice",
+      "Industry networking credentials such as CCNA or CompTIA Network+"
+    ],
+    "typicalTimeline": "2 to 4 years after Class 10/12",
+    "outlookSummary": "Steady demand across telecom operators, campuses, hospitals, banks, and IT service providers.",
     "recommendedCertifications": [
       "Cisco Certified Network Associate (CCNA)",
       "CompTIA Network+"
@@ -112,12 +279,35 @@
       "Network Automation (Ansible)",
       "IPv6 Migration",
       "Load Balancing"
+    ],
+    "learningResources": [
+      {
+        "title": "NPTEL Computer Networks Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "Cisco Learning Network Certifications",
+        "provider": "Cisco",
+        "url": "https://learningnetwork.cisco.com/s/certifications",
+        "resourceType": "Certification Guide"
+      },
+      {
+        "title": "SWAYAM Networking & Hardware Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      }
     ]
   },
   {
     "code": "DBA-006",
     "name": "Database Administrator",
+    "category": "Engineering & Technology",
     "description": "Manage, secure, and optimize organizational databases to ensure high availability, performance, and data integrity.",
+    "recommended10Plus2Stream": "Science (PCM) or Commerce with Computer Science / Informatics Practices",
+    "whoItSuits": "Organized, careful thinkers who care about accuracy, keeping important records safe, and making data lookups fast and reliable.",
     "requiredSkills": [
       "SQL Server / PostgreSQL / MySQL",
       "Backup and Recovery Strategies",
@@ -126,6 +316,17 @@
       "Replication and Clustering",
       "Scripting (Bash/Python)"
     ],
+    "entranceExams": [
+      "CUET-UG (BCA / B.Sc. Computer Science)",
+      "JEE Main / State Engineering CETs"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Informatics Practices / Computer Science or Mathematics",
+      "BCA, B.Sc. Computer Science/IT, or B.Tech in Computer Science",
+      "Relational & cloud database administration projects and certifications"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "Consistent demand in banking, telecom, healthcare records, and enterprise software where uptime and data safety are critical.",
     "recommendedCertifications": [
       "Microsoft Certified: Azure Database Administrator Associate",
       "Oracle Certified Professional, MySQL 8.0 Database Administrator"
@@ -135,12 +336,35 @@
       "Cloud Database Services",
       "Disaster Recovery Planning",
       "Data Modeling"
+    ],
+    "learningResources": [
+      {
+        "title": "NCERT Informatics Practices (SQL & Databases)",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      },
+      {
+        "title": "NPTEL Database Management System (DBMS)",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "Oracle University Database Certifications",
+        "provider": "Oracle University",
+        "url": "https://education.oracle.com/",
+        "resourceType": "Certification Guide"
+      }
     ]
   },
   {
     "code": "UX-007",
     "name": "UI/UX Designer",
+    "category": "Design & Creative",
     "description": "Research user needs to design intuitive interfaces and engaging digital experiences through wireframes, prototypes, and testing.",
+    "recommended10Plus2Stream": "Any Stream (Arts, Commerce, or Science) with Fine Arts / Computer Applications",
+    "whoItSuits": "Empathetic, observant students who enjoy sketching, visual layout, understanding how people use mobile apps, and making tools effortless for everyone.",
     "requiredSkills": [
       "Wireframing and Prototyping",
       "User Research",
@@ -149,6 +373,18 @@
       "Information Architecture",
       "Visual Design Principles"
     ],
+    "entranceExams": [
+      "UCEED (IIT Design Undergraduate Entrance)",
+      "NID DAT (National Institute of Design)",
+      "CUET-UG (B.Des / Visual Communication programmes)"
+    ],
+    "educationPathways": [
+      "Any 10+2 stream with a strong creative sketchbook and observation portfolio",
+      "B.Des (Bachelor of Design, 4 years), B.Sc. Multimedia/Design, or B.Tech + HCI minor",
+      "Case-study design portfolio solving real usability problems for local or student apps"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "Strong growth across mobile apps, edtech, fintech, and accessible public digital services.",
     "recommendedCertifications": [
       "Google UX Design Professional Certificate",
       "Nielsen Norman Group (NN/g) UX Certification"
@@ -158,12 +394,41 @@
       "Web Accessibility (WCAG)",
       "Motion Design",
       "Cognitive Psychology in Design"
+    ],
+    "learningResources": [
+      {
+        "title": "UCEED Official Design Entrance Portal",
+        "provider": "IIT Bombay",
+        "url": "https://www.uceed.iitb.ac.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "SWAYAM Interaction Design & Ergonomics Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "Google UX Design Certificate Overview",
+        "provider": "Google Career Certificates",
+        "url": "https://grow.google/certificates/",
+        "resourceType": "Certification Guide"
+      },
+      {
+        "title": "Nielsen Norman Group UX Training",
+        "provider": "NN/g",
+        "url": "https://www.nngroup.com/training/",
+        "resourceType": "Reference & Training"
+      }
     ]
   },
   {
     "code": "AI-008",
     "name": "AI/ML Engineer",
+    "category": "Engineering & Technology",
     "description": "Design, build, and deploy machine learning models and artificial intelligence solutions to solve complex predictive and analytical problems.",
+    "recommended10Plus2Stream": "Science (PCM) with Mathematics and Computer Science",
+    "whoItSuits": "Students fascinated by mathematics, probability, intelligent software, and teaching computers to recognize speech, images, or patterns responsibly.",
     "requiredSkills": [
       "Python Programming",
       "Machine Learning Algorithms",
@@ -172,6 +437,18 @@
       "Data Pipeline Construction",
       "MLOps Practices"
     ],
+    "entranceExams": [
+      "JEE Main & JEE Advanced",
+      "CUET-UG (B.Sc. Mathematics / Computer Science)",
+      "GATE (for M.Tech AI/ML specialization)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with strong focus on Mathematics (Calculus, Vectors, Probability)",
+      "B.Tech in AI/ML, Computer Science, or Mathematics & Computing (4 years)",
+      "Undergraduate research projects or M.Tech / MS in Machine Learning"
+    ],
+    "typicalTimeline": "4 to 6 years after Class 12 (including specialization or postgraduate study)",
+    "outlookSummary": "High-impact frontier field across healthcare diagnostics, agriculture forecasting, language translation, and automation.",
     "recommendedCertifications": [
       "AWS Certified Machine Learning Engineer - Associate",
       "Google Professional Machine Learning Engineer"
@@ -181,6 +458,743 @@
       "Natural Language Processing (NLP)",
       "Computer Vision",
       "Reinforcement Learning"
+    ],
+    "learningResources": [
+      {
+        "title": "NPTEL Machine Learning & Deep Learning Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "Khan Academy Linear Algebra & Calculus",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "AWS Machine Learning Certification Info",
+        "provider": "Amazon Web Services",
+        "url": "https://aws.amazon.com/training/",
+        "resourceType": "Certification Guide"
+      }
+    ]
+  },
+  {
+    "code": "ME-009",
+    "name": "Mechanical & Robotics Engineer",
+    "category": "Engineering & Technology",
+    "description": "Design, prototype, and test machines, manufacturing systems, electric vehicles, and automated robotic mechanisms.",
+    "recommended10Plus2Stream": "Science (PCM — Physics, Chemistry, Mathematics)",
+    "whoItSuits": "Hands-on builders who love physics, how engines or robots move, 3D modeling, and turning physical ideas into working hardware.",
+    "requiredSkills": [
+      "Engineering Mechanics & Physics",
+      "CAD & 3D Modeling",
+      "Thermodynamics & Materials",
+      "Robotics & Embedded Control",
+      "Manufacturing Processes",
+      "Technical Problem Solving"
+    ],
+    "entranceExams": [
+      "JEE Main & JEE Advanced",
+      "State Engineering CETs (MHT-CET, KCET, TNEA)",
+      "State Polytechnic Entrance Tests (after Class 10)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Physics, Chemistry, and Mathematics (or Class 10 + 3-year Mechanical Diploma)",
+      "B.Tech / B.E. in Mechanical, Mechatronics, or Robotics Engineering (4 years)",
+      "Robotics club builds, workshop training, and industrial internships"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 10/12",
+    "outlookSummary": "Strong demand in electric mobility, aerospace, precision manufacturing, renewable hardware, and industrial automation.",
+    "recommendedCertifications": [
+      "NPTEL Robotics & Mechatronics Certification",
+      "CAD/CAM Industry Associate Credential"
+    ],
+    "suggestedLearningTopics": [
+      "Finite Element Analysis (FEA)",
+      "Microcontrollers & Sensors",
+      "Electric Vehicle Powertrains",
+      "3D Printing & Rapid Prototyping"
+    ],
+    "learningResources": [
+      {
+        "title": "JEE Main Official Information Portal",
+        "provider": "National Testing Agency (NTA)",
+        "url": "https://jeemain.nta.nic.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "NPTEL Mechanical Engineering & Robotics",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "NCERT Physics & Mathematics Foundations",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      }
+    ]
+  },
+  {
+    "code": "MD-010",
+    "name": "Medical Doctor (MBBS / Clinical Medicine)",
+    "category": "Medicine & Healthcare",
+    "description": "Diagnose illnesses, prescribe treatments, perform clinical care, and promote preventive health for patients and communities.",
+    "recommended10Plus2Stream": "Science (PCB — Physics, Chemistry, Biology)",
+    "whoItSuits": "Compassionate, resilient students with strong memory and scientific curiosity in biology who want to heal people and work in clinical care.",
+    "requiredSkills": [
+      "Human Biology & Physiology",
+      "Clinical Observation & Diagnosis",
+      "Organic & Biochemistry Foundations",
+      "Patient Empathy & Communication",
+      "Medical Ethics & Decision Making",
+      "Stress Resilience & Teamwork"
+    ],
+    "entranceExams": [
+      "NEET-UG (National Eligibility cum Entrance Test)",
+      "NEET-PG / INI-CET (for post-MBBS MD/MS specialization)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Physics, Chemistry, and Biology (minimum qualifying marks per NMC norms)",
+      "MBBS degree (4.5 years academic study + 1 year compulsory rotating internship)",
+      "Optional MD / MS / DNB postgraduate specialization (3 years)"
+    ],
+    "typicalTimeline": "5.5 years after Class 12 for general practice; 8.5+ years with specialization",
+    "outlookSummary": "Perennial, respected demand across public hospitals, rural health missions, private clinics, and medical research.",
+    "recommendedCertifications": [
+      "NMC Medical Registration (post-MBBS internship)",
+      "Basic Life Support (BLS) & Clinical First Aid"
+    ],
+    "suggestedLearningTopics": [
+      "NCERT Class 11–12 Biology Mastery",
+      "Human Anatomy & Pathology",
+      "Community Medicine & Public Health",
+      "Evidence-Based Clinical Practice"
+    ],
+    "learningResources": [
+      {
+        "title": "NEET-UG Official Examination Portal",
+        "provider": "National Testing Agency (NTA)",
+        "url": "https://neet.nta.nic.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "NCERT Class 11–12 Biology, Physics & Chemistry",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      },
+      {
+        "title": "Khan Academy Biology & Health Sciences",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "DIKSHA Science & Biology Modules",
+        "provider": "DIKSHA (Ministry of Education)",
+        "url": "https://diksha.gov.in/",
+        "resourceType": "School Learning"
+      }
+    ]
+  },
+  {
+    "code": "AH-011",
+    "name": "Allied Healthcare & Nursing Specialist",
+    "category": "Medicine & Healthcare",
+    "description": "Provide essential patient care, rehabilitation, diagnostic lab testing, or pharmaceutical support alongside doctors in hospitals and clinics.",
+    "recommended10Plus2Stream": "Science (PCB — Physics, Chemistry, Biology)",
+    "whoItSuits": "Caring, practical students who want meaningful healthcare careers—such as Nursing, Physiotherapy, Pharmacy, or Medical Lab Technology—with shorter study timelines than MBBS.",
+    "requiredSkills": [
+      "Human Anatomy & Care Procedures",
+      "Pharmacology & Lab Safety",
+      "Patient Counseling & Empathy",
+      "Diagnostic Record Accuracy",
+      "Hospital Hygiene & Protocols",
+      "Interdisciplinary Teamwork"
+    ],
+    "entranceExams": [
+      "NEET-UG / State Nursing & Paramedical CETs",
+      "CUET-UG (B.Pharm / Allied Health programmes)",
+      "AIIMS B.Sc. Nursing / Paramedical Entrance"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Physics, Chemistry, and Biology",
+      "B.Sc. Nursing (4 years), BPT Physiotherapy (4.5 years), B.Pharm (4 years), or B.Sc. MLT (3–4 years)",
+      "Clinical hospital internship and state council registration"
+    ],
+    "typicalTimeline": "3 to 4.5 years after Class 12",
+    "outlookSummary": "High domestic and international demand across hospitals, diagnostic chains, community health centres, and pharmaceutical companies.",
+    "recommendedCertifications": [
+      "State Nursing / Pharmacy Council Registration",
+      "Emergency & Trauma Care Certification"
+    ],
+    "suggestedLearningTopics": [
+      "Microbiology & Clinical Diagnostics",
+      "Community Health Nursing",
+      "Rehabilitation & Mobility Therapy",
+      "Pharmaceutical Quality Control"
+    ],
+    "learningResources": [
+      {
+        "title": "SWAYAM Health Sciences & Nursing Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "NCERT Biology & Chemistry Foundations",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      },
+      {
+        "title": "National Career Service Healthcare Profiles",
+        "provider": "Ministry of Labour & Employment",
+        "url": "https://www.ncs.gov.in/",
+        "resourceType": "Career Guidance"
+      }
+    ]
+  },
+  {
+    "code": "CA-012",
+    "name": "Chartered Accountant & Financial Advisor",
+    "category": "Commerce & Finance",
+    "description": "Manage financial auditing, taxation, corporate accounting, and compliance to help individuals and organizations make sound financial decisions.",
+    "recommended10Plus2Stream": "Commerce (Accountancy, Business Studies, Economics, Mathematics) — open to any stream",
+    "whoItSuits": "Students with strong numerical discipline, attention to rules and ethics, and interest in how businesses earn, budget, and grow responsibly.",
+    "requiredSkills": [
+      "Financial Accounting & Reporting",
+      "Taxation & GST Compliance",
+      "Auditing & Risk Assessment",
+      "Financial Modeling & Spreadsheets",
+      "Corporate Law Fundamentals",
+      "Ethical Judgment & Precision"
+    ],
+    "entranceExams": [
+      "ICAI CA Foundation (after Class 12) / Direct Entry after Graduation",
+      "CUET-UG (for B.Com Honours at central universities)"
+    ],
+    "educationPathways": [
+      "Class 11–12 (Commerce recommended for early Accountancy familiarity)",
+      "ICAI CA stages: Foundation -> Intermediate -> 2-year Articleship -> CA Final (often alongside B.Com)",
+      "Alternative route: B.Com / BBA Finance + CFA or MBA Finance"
+    ],
+    "typicalTimeline": "4.5 to 5 years after Class 12",
+    "outlookSummary": "High-trust profession across corporations, banks, audit firms, startups, and independent financial advisory practices.",
+    "recommendedCertifications": [
+      "Chartered Accountant (ICAI)",
+      "NISM Financial Markets Certifications"
+    ],
+    "suggestedLearningTopics": [
+      "Indian Accounting Standards (Ind AS)",
+      "Direct & Indirect Taxation",
+      "Corporate Finance & Valuation",
+      "Forensic Accounting"
+    ],
+    "learningResources": [
+      {
+        "title": "ICAI Official CA Course & Study Portal",
+        "provider": "Institute of Chartered Accountants of India",
+        "url": "https://www.icai.org/",
+        "resourceType": "Official Professional Body"
+      },
+      {
+        "title": "NCERT Class 11–12 Accountancy & Business Studies",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      },
+      {
+        "title": "SWAYAM Commerce & Accounting Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      }
+    ]
+  },
+  {
+    "code": "EC-013",
+    "name": "Economist & Business Analyst",
+    "category": "Commerce & Finance",
+    "description": "Study market trends, economic policies, consumer behavior, and business operations to guide strategy in companies or public institutions.",
+    "recommended10Plus2Stream": "Commerce or Humanities/Arts or Science with Mathematics / Economics",
+    "whoItSuits": "Analytical thinkers who follow current affairs, wonder why prices or jobs shift, and like combining quantitative reasoning with human behavior.",
+    "requiredSkills": [
+      "Microeconomics & Macroeconomics",
+      "Statistical & Econometric Analysis",
+      "Business Case Problem Solving",
+      "Financial & Market Research",
+      "Report Writing & Storytelling",
+      "Spreadsheet & Data Modeling"
+    ],
+    "entranceExams": [
+      "CUET-UG (B.A. Honours Economics / BMS / BBA)",
+      "IPMAT (IIM 5-year Integrated Programme in Management)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Economics and Mathematics (strongly recommended for Honours Economics)",
+      "B.A. (Hons) Economics, B.Sc. Economics, BBA, or Integrated MBA (3–5 years)",
+      "M.A./M.Sc. Economics or MBA for senior policy, banking, or consulting roles"
+    ],
+    "typicalTimeline": "3 to 5 years after Class 12",
+    "outlookSummary": "Broad opportunities in consulting, public policy think tanks, RBI/economic services, banking, and corporate strategy.",
+    "recommendedCertifications": [
+      "SWAYAM Econometrics & Financial Markets",
+      "CFA Level I (for investment research)"
+    ],
+    "suggestedLearningTopics": [
+      "Development Economics & Public Policy",
+      "Econometrics & Time-Series Analysis",
+      "Behavioral Economics",
+      "Global Trade & FinTech"
+    ],
+    "learningResources": [
+      {
+        "title": "NCERT Class 11–12 Economics Textbooks",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      },
+      {
+        "title": "Khan Academy Microeconomics & Macroeconomics",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "CUET-UG Official Admission Portal",
+        "provider": "National Testing Agency (NTA)",
+        "url": "https://cuet.nta.nic.in/",
+        "resourceType": "Exam Portal"
+      }
+    ]
+  },
+  {
+    "code": "LW-014",
+    "name": "Lawyer & Public Policy Specialist",
+    "category": "Law & Public Policy",
+    "description": "Advocate for clients, interpret legislation, draft agreements, or shape public policy in courts, law firms, corporations, and government.",
+    "recommended10Plus2Stream": "Any Stream (Arts/Humanities, Commerce, or Science)",
+    "whoItSuits": "Articulate readers and debaters who care about justice, constitutional rights, persuasive writing, and analyzing rules or real-world cases.",
+    "requiredSkills": [
+      "Legal Research & Case Analysis",
+      "Critical Reading & Reasoning",
+      "Persuasive Writing & Drafting",
+      "Public Speaking & Advocacy",
+      "Constitutional & Civic Knowledge",
+      "Negotiation & Ethics"
+    ],
+    "entranceExams": [
+      "CLAT (Common Law Admission Test for National Law Universities)",
+      "AILET (NLU Delhi) / MH-CET Law / SLAT",
+      "CUET-UG / CUET-PG (for central university law programmes)"
+    ],
+    "educationPathways": [
+      "Any 10+2 stream (Political Science, History, Economics, or English help build reading depth)",
+      "5-year Integrated B.A. LL.B. / B.B.A. LL.B. directly after Class 12, or 3-year LL.B. after graduation",
+      "Bar Council of India (AIBE) enrollment, moot courts, and judicial/policy internships"
+    ],
+    "typicalTimeline": "5 years directly after Class 12 (or 6 years via Graduation + 3-year LL.B.)",
+    "outlookSummary": "Diverse careers in litigation, corporate law, judicial services, technology & IP law, human rights, and government policy advisory.",
+    "recommendedCertifications": [
+      "All India Bar Examination (AIBE) Practice Certificate",
+      "SWAYAM Constitutional & Cyber Law Modules"
+    ],
+    "suggestedLearningTopics": [
+      "Constitutional Law & Fundamental Rights",
+      "Contract & Corporate Law",
+      "Technology, Privacy & Cyber Law",
+      "Alternative Dispute Resolution (Mediation)"
+    ],
+    "learningResources": [
+      {
+        "title": "Consortium of NLUs — CLAT Official Portal",
+        "provider": "Consortium of National Law Universities",
+        "url": "https://consortiumofnlus.ac.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "SWAYAM Law & Public Policy Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "NCERT Political Science & Indian Constitution",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      }
+    ]
+  },
+  {
+    "code": "GD-015",
+    "name": "Graphic Designer & Animator",
+    "category": "Design & Creative",
+    "description": "Create visual identities, illustrations, motion graphics, and 2D/3D animations for digital media, education, publishing, and entertainment.",
+    "recommended10Plus2Stream": "Any Stream (Arts, Commerce, or Science) with Fine Arts / Media Studies",
+    "whoItSuits": "Imaginative visual storytellers who love drawing, color, typography, comics, or bringing characters and educational concepts to life visually.",
+    "requiredSkills": [
+      "Visual Composition & Color Theory",
+      "Typography & Layout Design",
+      "Illustration & Storyboarding",
+      "2D/3D Animation Principles",
+      "Vector & Raster Design Tools",
+      "Creative Brief Interpretation"
+    ],
+    "entranceExams": [
+      "NID DAT (National Institute of Design)",
+      "UCEED (IIT Design Entrance)",
+      "NIFT Entrance / CUET-UG (BFA / Visual Arts)"
+    ],
+    "educationPathways": [
+      "Any 10+2 stream while building a personal art, illustration, or digital design portfolio",
+      "B.Des in Communication Design / Animation (4 years) or BFA in Applied Arts",
+      "Freelance visual projects, studio internships, and motion-design specialization"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12 (or 1–2 years via specialized diploma)",
+    "outlookSummary": "Growing demand across edtech, gaming, advertising, publishing, and digital content studios.",
+    "recommendedCertifications": [
+      "SWAYAM Graphic Design & Animation Courses",
+      "Adobe Certified Professional in Visual Design"
+    ],
+    "suggestedLearningTopics": [
+      "Brand Identity & Packaging Design",
+      "Character Design & Rigging",
+      "Educational Motion Graphics",
+      "Print & Digital Publishing"
+    ],
+    "learningResources": [
+      {
+        "title": "NID Admissions Official Portal",
+        "provider": "National Institute of Design",
+        "url": "https://admissions.nid.edu/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "UCEED Official Design Entrance Portal",
+        "provider": "IIT Bombay",
+        "url": "https://www.uceed.iitb.ac.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "SWAYAM Visual Arts & Design Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      }
+    ]
+  },
+  {
+    "code": "JM-016",
+    "name": "Journalist & Digital Media Producer",
+    "category": "Media & Communication",
+    "description": "Investigate events, verify facts, conduct interviews, and produce written, audio, or video stories for news, educational, and digital platforms.",
+    "recommended10Plus2Stream": "Any Stream (Arts/Humanities, Commerce, or Science) with strong language skills",
+    "whoItSuits": "Curious communicators who enjoy writing, interviewing people, fact-checking, filmmaking/podcasting, and explaining real-world stories accurately.",
+    "requiredSkills": [
+      "Investigative Reporting & Fact-Checking",
+      "News & Feature Writing",
+      "Audio & Video Storytelling",
+      "Interviewing & Active Listening",
+      "Media Ethics & Digital Literacy",
+      "Editing & Content Production"
+    ],
+    "entranceExams": [
+      "CUET-UG (B.A. Journalism & Mass Communication)",
+      "CUET-PG / IIMC Entrance Exam (postgraduate diploma)",
+      "University Media & Communication Entrance Tests"
+    ],
+    "educationPathways": [
+      "Any 10+2 stream; contribute to school magazines, debate clubs, or student podcasts",
+      "B.A. / B.J.M.C. in Journalism & Mass Communication (3–4 years)",
+      "Optional PGD in Journalism (IIMC/universities) and newsroom or documentary internships"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12",
+    "outlookSummary": "Shifting toward multimedia storytelling, data journalism, science communication, and regional-language digital news.",
+    "recommendedCertifications": [
+      "SWAYAM Mass Communication & Journalism Certificate",
+      "Fact-Checking & Digital Media Literacy Training"
+    ],
+    "suggestedLearningTopics": [
+      "Data Journalism & Visual Storytelling",
+      "Broadcast & Podcast Production",
+      "Media Law & Ethics",
+      "Science & Development Reporting"
+    ],
+    "learningResources": [
+      {
+        "title": "SWAYAM Journalism & Mass Communication",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "CUET-UG Official Admission Portal",
+        "provider": "National Testing Agency (NTA)",
+        "url": "https://cuet.nta.nic.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "DIKSHA Media & Language Learning Resources",
+        "provider": "DIKSHA (Ministry of Education)",
+        "url": "https://diksha.gov.in/",
+        "resourceType": "School Learning"
+      }
+    ]
+  },
+  {
+    "code": "TE-017",
+    "name": "School Teacher & Educator",
+    "category": "Teaching & Education",
+    "description": "Teach, mentor, and inspire school students using inclusive pedagogy, curriculum planning, and modern classroom or digital tools.",
+    "recommended10Plus2Stream": "Science, Commerce, or Humanities depending on the subject you wish to teach",
+    "whoItSuits": "Patient, encouraging students who love explaining concepts to peers, mentoring younger learners, and shaping future generations.",
+    "requiredSkills": [
+      "Subject Mastery & Clarity",
+      "Pedagogy & Lesson Planning",
+      "Student Mentoring & Empathy",
+      "Classroom Communication",
+      "Assessment & Feedback Design",
+      "Educational Technology (EdTech) Integration"
+    ],
+    "entranceExams": [
+      "NCET (National Common Entrance Test for 4-year Integrated Teacher Education Programme — ITEP)",
+      "CUET-UG (subject Bachelor's degree + B.Ed. route)",
+      "CTET / State TET (required after B.Ed./D.El.Ed. for government/CBSE schools)"
+    ],
+    "educationPathways": [
+      "Class 11–12 in the chosen teaching subject domain (Maths, Science, Social Science, Languages)",
+      "4-year Integrated B.A./B.Sc./B.Com B.Ed. (ITEP under NEP 2020), or Bachelor's + 2-year B.Ed., or D.El.Ed. for primary teaching",
+      "Qualify CTET / State TET and complete school teaching practicums"
+    ],
+    "typicalTimeline": "2 to 4 years after Class 12 (D.El.Ed. 2 years; Integrated ITEP 4 years)",
+    "outlookSummary": "Steady, high-impact demand nationwide under NEP 2020 across government, Kendriya Vidyalaya, Navodaya, and private schools.",
+    "recommendedCertifications": [
+      "Central Teacher Eligibility Test (CTET)",
+      "DIKSHA & NISHTHA Teacher Training Modules"
+    ],
+    "suggestedLearningTopics": [
+      "NEP 2020 Experiential Pedagogy",
+      "Inclusive & Special Education",
+      "Digital Classroom Tools",
+      "Child & Adolescent Psychology"
+    ],
+    "learningResources": [
+      {
+        "title": "DIKSHA — National Digital Infrastructure for Teachers",
+        "provider": "DIKSHA (Ministry of Education)",
+        "url": "https://diksha.gov.in/",
+        "resourceType": "Teacher & School Portal"
+      },
+      {
+        "title": "CTET Official Examination Portal",
+        "provider": "CBSE / Ministry of Education",
+        "url": "https://ctet.nic.in/",
+        "resourceType": "Exam Portal"
+      },
+      {
+        "title": "NCERT Curriculum & Teacher Handbooks",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "Curriculum Foundation"
+      },
+      {
+        "title": "SWAYAM Education & Pedagogy Courses",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      }
+    ]
+  },
+  {
+    "code": "DG-018",
+    "name": "Defence Officer & Civil Servant",
+    "category": "Defence & Government",
+    "description": "Serve the nation through leadership in the Armed Forces (Army, Navy, Air Force) or public administration and governance roles.",
+    "recommended10Plus2Stream": "Science (PCM required for NDA Air Force/Navy); Any Stream for NDA Army & UPSC Civil Services",
+    "whoItSuits": "Disciplined, civic-minded students with strong general awareness, physical fitness, ethical integrity, and a desire to lead and serve communities.",
+    "requiredSkills": [
+      "Leadership & Team Command",
+      "General Studies & Current Affairs",
+      "Quantitative & Logical Reasoning",
+      "Clear Written & Verbal Expression",
+      "Decision Making Under Pressure",
+      "Physical Fitness & Resilience"
+    ],
+    "entranceExams": [
+      "UPSC NDA & NA Examination (directly after Class 12)",
+      "UPSC CDS / AFCAT (after Graduation for Defence)",
+      "UPSC Civil Services Examination (CSE) / State PSCs (after Graduation)"
+    ],
+    "educationPathways": [
+      "Class 11–12 (PCM if targeting Navy/Air Force via NDA; any stream for Army wing or later Civil Services)",
+      "NDA Khadakwasla (3 years) + IMA/INA/AFA training directly after Class 12, OR Bachelor's degree in any discipline + CDS/UPSC CSE",
+      "SSB Interview & Officer Training Academy / LBSNAA induction"
+    ],
+    "typicalTimeline": "3 to 4 years after Class 12 for NDA commissioning; 4+ years via graduation",
+    "outlookSummary": "Prestigious public-service careers with structured career progression, leadership responsibility, and national impact.",
+    "recommendedCertifications": [
+      "NCC 'C' Certificate (helpful during SSB & defence entries)",
+      "UPSC / SSB Qualifying Merit"
+    ],
+    "suggestedLearningTopics": [
+      "Indian Polity, History & Geography",
+      "SSB Psychological & Group Tasks",
+      "Defence Technology & Geopolitics",
+      "Public Administration & Ethics"
+    ],
+    "learningResources": [
+      {
+        "title": "UPSC Official Examination & Notification Portal",
+        "provider": "Union Public Service Commission",
+        "url": "https://upsc.gov.in/",
+        "resourceType": "Official Exam Portal"
+      },
+      {
+        "title": "Join Indian Army Official Officer Entry Portal",
+        "provider": "Indian Army",
+        "url": "https://joinindianarmy.nic.in/",
+        "resourceType": "Official Defence Portal"
+      },
+      {
+        "title": "NCERT Class 6–12 Social Science & Science Textbooks",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "Core Foundation"
+      }
+    ]
+  },
+  {
+    "code": "SR-019",
+    "name": "Research Scientist (Physics, Biology & Environmental Science)",
+    "category": "Science & Research",
+    "description": "Conduct experiments, analyze natural phenomena, and discover solutions in physics, biotechnology, climate science, or space research.",
+    "recommended10Plus2Stream": "Science (PCM, PCB, or PCMB)",
+    "whoItSuits": "Deeply curious students who ask how the universe works, enjoy science fairs and lab experiments, and want to advance knowledge or sustainability.",
+    "requiredSkills": [
+      "Scientific Inquiry & Experimental Design",
+      "Physics / Chemistry / Biology Foundations",
+      "Mathematics & Statistical Modeling",
+      "Data Interpretation & Lab Instruments",
+      "Scientific Writing & Literature Review",
+      "Persistence & Critical Thinking"
+    ],
+    "entranceExams": [
+      "IAT (IISER Aptitude Test)",
+      "NEST (for NISER & UM-DAE CEBS)",
+      "CUET-UG & GATE / CSIR-NET (for postgraduate research)"
+    ],
+    "educationPathways": [
+      "Class 11–12 with Science (PCMB keeps both physical and life-science research open)",
+      "5-year BS-MS Dual Degree at IISER/NISER/IISc, or B.Sc. (Hons) + M.Sc. in core sciences",
+      "Ph.D. and research fellowships at CSIR, ISRO, DBT, or university laboratories"
+    ],
+    "typicalTimeline": "5 years (BS-MS) to 8+ years (with Ph.D.) after Class 12",
+    "outlookSummary": "Critical role in climate science, clean energy, space exploration, biotechnology, and academic R&D.",
+    "recommendedCertifications": [
+      "INSPIRE /KVPY-equivalent DST Scholarships",
+      "CSIR-UGC NET Junior Research Fellowship"
+    ],
+    "suggestedLearningTopics": [
+      "Climate & Environmental Modeling",
+      "Computational Biology & Genetics",
+      "Quantum & Materials Physics",
+      "Research Methodology & Peer Review"
+    ],
+    "learningResources": [
+      {
+        "title": "IISER Admissions & IAT Official Portal",
+        "provider": "IISER Admission Committee",
+        "url": "https://www.iiseradmission.in/",
+        "resourceType": "Exam & Admission Portal"
+      },
+      {
+        "title": "NPTEL Core Science & Biotechnology Courses",
+        "provider": "NPTEL / IITs",
+        "url": "https://nptel.ac.in/",
+        "resourceType": "Free Online Courses"
+      },
+      {
+        "title": "Khan Academy Physics, Chemistry & Biology",
+        "provider": "Khan Academy",
+        "url": "https://www.khanacademy.org/",
+        "resourceType": "Interactive Lessons"
+      },
+      {
+        "title": "NCERT Science Textbooks & Exemplar Problems",
+        "provider": "NCERT",
+        "url": "https://ncert.nic.in/",
+        "resourceType": "School Foundation"
+      }
+    ]
+  },
+  {
+    "code": "VT-020",
+    "name": "Renewable Energy & Electrical Technician",
+    "category": "Skilled Trades / Vocational",
+    "description": "Install, inspect, and maintain solar photovoltaic systems, electrical grids, EV charging units, and energy-efficient equipment.",
+    "recommended10Plus2Stream": "Class 10 Pass + ITI / Polytechnic, or Class 11–12 Vocational / Science",
+    "whoItSuits": "Practical learners who want an early, job-ready technical career right after Class 10 or 12 working outdoors or in workshops with green energy.",
+    "requiredSkills": [
+      "Electrical Circuits & Wiring Safety",
+      "Solar PV Panel Installation",
+      "Multimeter & Fault Diagnostics",
+      "Battery & Inverter Maintenance",
+      "Technical Blueprint Reading",
+      "Workplace Safety Standards"
+    ],
+    "entranceExams": [
+      "State ITI Admission Counselling (after Class 10)",
+      "State Polytechnic Entrance Tests (3-year Diploma after Class 10)",
+      "Skill India / NSDC Trade Assessments"
+    ],
+    "educationPathways": [
+      "After Class 10: 1–2 year ITI Electrician / Solar Technician trade course (NCVT)",
+      "Alternative: 3-year Polytechnic Diploma in Electrical / Renewable Energy Engineering",
+      "Apprenticeship training (NAPS) and optional lateral entry to B.Tech"
+    ],
+    "typicalTimeline": "1 to 3 years after Class 10 or Class 12",
+    "outlookSummary": "Surging national demand driven by rooftop solar expansion, rural electrification, and EV charging infrastructure.",
+    "recommendedCertifications": [
+      "NCVT National Trade Certificate (Electrician / Solar Technician)",
+      "Skill India Suryamitra / Green Jobs Certification"
+    ],
+    "suggestedLearningTopics": [
+      "Grid-Tied & Off-Grid Solar Systems",
+      "EV Charging Infrastructure Basics",
+      "Electrical Safety & Earthing",
+      "Small-Business Entrepreneurship in Solar"
+    ],
+    "learningResources": [
+      {
+        "title": "Ministry of Skill Development & Entrepreneurship",
+        "provider": "MSDE (Government of India)",
+        "url": "https://www.msde.gov.in/",
+        "resourceType": "Vocational Portal"
+      },
+      {
+        "title": "SWAYAM Vocational & Electrical Foundations",
+        "provider": "SWAYAM (Ministry of Education)",
+        "url": "https://swayam.gov.in/",
+        "resourceType": "MOOC Portal"
+      },
+      {
+        "title": "DIKSHA Vocational & Class 10 Science Modules",
+        "provider": "DIKSHA (Ministry of Education)",
+        "url": "https://diksha.gov.in/",
+        "resourceType": "School Learning"
+      },
+      {
+        "title": "National Career Service Skilled Trades Directory",
+        "provider": "Ministry of Labour & Employment",
+        "url": "https://www.ncs.gov.in/",
+        "resourceType": "Career Guidance"
+      }
     ]
   }
 ]

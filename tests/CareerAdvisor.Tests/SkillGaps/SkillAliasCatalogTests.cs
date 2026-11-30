@@ -1,3 +1,4 @@
+using CareerAdvisor.Core.Careers;
 using CareerAdvisor.Core.Enums;
 using CareerAdvisor.Core.Models;
 using CareerAdvisor.Core.SkillGaps;
@@ -14,7 +15,7 @@ public class SkillAliasCatalogTests
         var repository = new JsonCareerRepository(GetCatalogPath());
         var careers = (await repository.GetAllAsync()).ToList();
 
-        Assert.Equal(8, careers.Count);
+        Assert.Equal(CareerCatalogIdentity.IdsByCode.Count, careers.Count);
 
         foreach (var career in careers)
         {

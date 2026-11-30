@@ -51,12 +51,37 @@ public sealed class JsonCareerRepository : ICareerRepository
                     Id = CareerCatalogIdentity.GetId(code),
                     Code = code,
                     Title = record.Name.Trim(),
+                    Category = record.Category?.Trim() ?? string.Empty,
                     Description = record.Description.Trim(),
+                    Recommended10Plus2Stream =
+                        record.Recommended10Plus2Stream?.Trim() ?? string.Empty,
+                    WhoItSuits = record.WhoItSuits?.Trim() ?? string.Empty,
                     RequiredSkills = [.. record.RequiredSkills],
+                    EntranceExams = record.EntranceExams
+                        .Where(item => !string.IsNullOrWhiteSpace(item))
+                        .Select(item => item.Trim())
+                        .ToList(),
+                    EducationPathways = record.EducationPathways
+                        .Where(item => !string.IsNullOrWhiteSpace(item))
+                        .Select(item => item.Trim())
+                        .ToList(),
+                    TypicalTimeline =
+                        record.TypicalTimeline?.Trim() ?? string.Empty,
+                    OutlookSummary =
+                        record.OutlookSummary?.Trim() ?? string.Empty,
                     RecommendedCertifications =
                         [.. record.RecommendedCertifications],
                     SuggestedLearningTopics =
-                        [.. record.SuggestedLearningTopics]
+                        [.. record.SuggestedLearningTopics],
+                    LearningResources = record.LearningResources
+                        .Select(resource => new CareerLearningResource
+                        {
+                            Title = resource.Title.Trim(),
+                            Provider = resource.Provider.Trim(),
+                            Url = resource.Url.Trim(),
+                            ResourceType = resource.ResourceType.Trim()
+                        })
+                        .ToList()
                 };
             })
             .ToList();
@@ -158,6 +183,42 @@ public sealed class JsonCareerRepository : ICareerRepository
         foreach (var record in records)
         {
             ValidateRequiredSkills(record);
+            ValidateLearningResources(record);
+        }
+    }
+
+    private static void ValidateLearningResources(
+        CareerCatalogRecord record)
+    {
+        if (record.LearningResources is null)
+        {
+            throw new InvalidDataException(
+                $"Career '{record.Code}' cannot have null learning resources.");
+        }
+
+        foreach (var resource in record.LearningResources)
+        {
+            if (resource is null ||
+                string.IsNullOrWhiteSpace(resource.Title) ||
+                string.IsNullOrWhiteSpace(resource.Provider) ||
+                string.IsNullOrWhiteSpace(resource.Url))
+            {
+                throw new InvalidDataException(
+                    $"Career '{record.Code}' contains an incomplete learning resource.");
+            }
+
+            if (!Uri.TryCreate(
+                    resource.Url.Trim(),
+                    UriKind.Absolute,
+                    out var uri) ||
+                !string.Equals(
+                    uri.Scheme,
+                    Uri.UriSchemeHttps,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidDataException(
+                    $"Career '{record.Code}' contains a non-HTTPS learning resource URL '{resource.Url}'.");
+            }
         }
     }
 
@@ -204,14 +265,31 @@ public sealed class JsonCareerRepository : ICareerRepository
 
         public string Name { get; set; } = string.Empty;
 
+        public string Category { get; set; } = string.Empty;
+
         public string Description { get; set; } = string.Empty;
 
+        public string Recommended10Plus2Stream { get; set; } = string.Empty;
+
+        public string WhoItSuits { get; set; } = string.Empty;
+
         public List<string> RequiredSkills { get; set; } = new();
+
+        public List<string> EntranceExams { get; set; } = new();
+
+        public List<string> EducationPathways { get; set; } = new();
+
+        public string TypicalTimeline { get; set; } = string.Empty;
+
+        public string OutlookSummary { get; set; } = string.Empty;
 
         public List<string> RecommendedCertifications { get; set; } =
             new();
 
         public List<string> SuggestedLearningTopics { get; set; } =
+            new();
+
+        public List<CareerLearningResource> LearningResources { get; set; } =
             new();
     }
 }

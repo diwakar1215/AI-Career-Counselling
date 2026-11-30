@@ -108,12 +108,21 @@ public sealed class LearningRoadmapValidatorTests
         roadmap.Steps[1].Description = new string(
             'D', LearningRoadmapValidator.MaximumDescriptionLength + 1);
         roadmap.Steps[2].Description = " ";
-        roadmap.Steps[2].ResourceLink = "https://example.test";
+        roadmap.Steps[2].ResourceLink = "http://example.test";
 
         var result = _validator.Validate(roadmap);
 
         Assert.False(result.IsValid);
         Assert.True(result.Errors.Count >= 5);
+    }
+
+    [Fact]
+    public void Validate_HttpsResourceLink_IsValid()
+    {
+        var roadmap = CreateValidRoadmap();
+        roadmap.Steps[0].ResourceLink = "https://nptel.ac.in/";
+
+        Assert.True(_validator.Validate(roadmap).IsValid);
     }
 
     [Fact]

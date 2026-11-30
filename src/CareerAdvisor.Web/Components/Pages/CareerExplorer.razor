@@ -1,0 +1,331 @@
+@page "/careers"
+@rendermode InteractiveServer
+
+@using CareerAdvisor.Core.Interfaces
+@using CareerAdvisor.Core.Models
+
+@inject ICareerService CareerService
+
+<PageTitle>CareerIQ – Career Explorer</PageTitle>
+
+<div class="explorer-shell">
+    <header class="explorer-header">
+        <span class="explorer-kicker">Secondary &amp; Post-Secondary Pathways</span>
+        <h1>Career Explorer</h1>
+        <p>
+            Browse detailed career paths across science, technology, healthcare,
+            commerce, law, design, education, public service, and skilled trades.
+            Filter by interest area or Class 11–12 stream to plan your next steps.
+        </p>
+    </header>
+
+    @if (_isLoading)
+    {
+        <section class="state-panel" role="status" aria-busy="true">
+            <div class="spinner-border text-primary" aria-hidden="true"></div>
+            <h2>Loading career pathways</h2>
+            <p>Fetching the CareerIQ career directory.</p>
+        </section>
+    }
+    else if (!string.IsNullOrWhiteSpace(_errorMessage))
+    {
+        <section class="state-panel state-panel-error" role="alert">
+            <span class="state-icon" aria-hidden="true">!</span>
+            <h2>Career Explorer could not be loaded</h2>
+            <p>@_errorMessage</p>
+            <button type="button"
+                    class="btn btn-outline-danger"
+                    @onclick="LoadCareersAsync">
+                Try again
+            </button>
+        </section>
+    }
+    else
+    {
+        <section class="filter-panel" aria-label="Search and filter careers">
+            <div class="filter-grid">
+                <div class="filter-field filter-search">
+                    <label class="form-label" for="career-search">
+                        Search careers, skills, or exams
+                    </label>
+                    <input id="career-search"
+                           type="search"
+                           class="form-control"
+                           @bind="_searchQuery"
+                           @bind:event="oninput"
+                           placeholder="e.g. Doctor, NEET, Python, CLAT, Solar, Design..." />
+                </div>
+
+                <div class="filter-field">
+                    <label class="form-label" for="category-filter">
+                        Category
+                    </label>
+                    <select id="category-filter"
+                            class="form-select"
+                            @bind="_selectedCategory">
+                        <option value="">All Categories (@_allCareers.Count)</option>
+                        @foreach (var category in _categories)
+                        {
+                            <option value="@category">
+                                @category (@CountByCategory(category))
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label class="form-label" for="stream-filter">
+                        Class 11–12 Stream
+                    </label>
+                    <select id="stream-filter"
+                            class="form-select"
+                            @bind="_selectedStreamFilter">
+                        @foreach (var streamOption in StreamFilterOptions)
+                        {
+                            <option value="@streamOption.Value">
+                                @streamOption.Label
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-meta">
+                <p class="result-count" role="status" aria-live="polite">
+                    Showing <strong>@FilteredCareers.Count</strong> of
+                    <strong>@_allCareers.Count</strong> career paths
+                </p>
+
+                @if (HasActiveFilters)
+                {
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary"
+                            @onclick="ClearFilters">
+                        Clear filters
+                    </button>
+                }
+            </div>
+        </section>
+
+        @if (FilteredCareers.Count == 0)
+        {
+            <section class="state-panel">
+                <span class="state-icon" aria-hidden="true">?</span>
+                <h2>No matching career paths found</h2>
+                <p>
+                    Try a different keyword or reset the category and stream
+                    filters to see all available careers.
+                </p>
+                <button type="button"
+                        class="btn btn-primary"
+                        @onclick="ClearFilters">
+                    Show all careers
+                </button>
+            </section>
+        }
+        else
+        {
+            <div class="career-grid">
+                @foreach (var career in FilteredCareers)
+                {
+                    <article class="career-card"
+                             aria-labelledby="@($"explorer-{career.Code}")">
+                        <div class="career-card-top">
+                            <span class="category-badge">
+                                @(string.IsNullOrWhiteSpace(career.Category)
+                                    ? "Career Path"
+                                    : career.Category)
+                            </span>
+                            <span class="code-pill">@career.Code</span>
+                        </div>
+
+                        <h2 id="@($"explorer-{career.Code}")">
+                            @career.Title
+                        </h2>
+
+                        <p class="career-desc">@career.Description</p>
+
+                        <dl class="career-highlights">
+                            @if (!string.IsNullOrWhiteSpace(career.Recommended10Plus2Stream))
+                            {
+                                <div>
+                                    <dt>Recommended 11–12 Stream</dt>
+                                    <dd>@career.Recommended10Plus2Stream</dd>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(career.TypicalTimeline))
+                            {
+                                <div>
+                                    <dt>Typical Timeline</dt>
+                                    <dd>@career.TypicalTimeline</dd>
+                                </div>
+                            }
+                        </dl>
+
+                        @if (career.RequiredSkills.Count > 0)
+                        {
+                            <div class="skill-chips" aria-label="Key skills">
+                                @foreach (var skill in career.RequiredSkills.Take(3))
+                                {
+                                    <span class="skill-chip">@skill</span>
+                                }
+                            </div>
+                        }
+
+                        <div class="career-card-footer">
+                            <a class="btn btn-primary w-100"
+                               href="@($"/careers/{career.Code}")">
+                                View detailed career path
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private static readonly IReadOnlyList<(string Value, string Label)> StreamFilterOptions =
+    [
+        ("", "All Streams"),
+        ("PCM", "Science (PCM)"),
+        ("PCB", "Science (PCB)"),
+        ("Commerce", "Commerce"),
+        ("Arts", "Arts / Humanities"),
+        ("Any Stream", "Open to Any Stream"),
+        ("Class 10", "Vocational / After Class 10")
+    ];
+
+    private List<CareerProfile> _allCareers = new();
+    private List<string> _categories = new();
+    private string _searchQuery = string.Empty;
+    private string _selectedCategory = string.Empty;
+    private string _selectedStreamFilter = string.Empty;
+    private bool _isLoading = true;
+    private string _errorMessage = string.Empty;
+
+    private bool HasActiveFilters =>
+        !string.IsNullOrWhiteSpace(_searchQuery) ||
+        !string.IsNullOrWhiteSpace(_selectedCategory) ||
+        !string.IsNullOrWhiteSpace(_selectedStreamFilter);
+
+    private IReadOnlyList<CareerProfile> FilteredCareers =>
+        _allCareers
+            .Where(MatchesCategory)
+            .Where(MatchesStream)
+            .Where(MatchesSearch)
+            .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCareersAsync();
+    }
+
+    private async Task LoadCareersAsync()
+    {
+        _isLoading = true;
+        _errorMessage = string.Empty;
+
+        try
+        {
+            _allCareers = (await CareerService.GetAllCareersAsync())
+                .OrderBy(career => career.Category, StringComparer.Ordinal)
+                .ThenBy(career => career.Title, StringComparer.Ordinal)
+                .ToList();
+
+            _categories = _allCareers
+                .Select(career => career.Category)
+                .Where(category => !string.IsNullOrWhiteSpace(category))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(category => category, StringComparer.Ordinal)
+                .ToList();
+        }
+        catch
+        {
+            _errorMessage =
+                "The career directory could not be loaded right now. Please try again.";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private bool MatchesCategory(CareerProfile career) =>
+        string.IsNullOrWhiteSpace(_selectedCategory) ||
+        string.Equals(
+            career.Category,
+            _selectedCategory,
+            StringComparison.OrdinalIgnoreCase);
+
+    private bool MatchesStream(CareerProfile career)
+    {
+        if (string.IsNullOrWhiteSpace(_selectedStreamFilter))
+        {
+            return true;
+        }
+
+        var stream = career.Recommended10Plus2Stream;
+        if (string.IsNullOrWhiteSpace(stream))
+        {
+            return false;
+        }
+
+        return _selectedStreamFilter switch
+        {
+            "PCM" => stream.Contains("PCM", StringComparison.OrdinalIgnoreCase),
+            "PCB" => stream.Contains("PCB", StringComparison.OrdinalIgnoreCase),
+            "Commerce" =>
+                stream.Contains("Commerce", StringComparison.OrdinalIgnoreCase) ||
+                stream.Contains("Any Stream", StringComparison.OrdinalIgnoreCase),
+            "Arts" =>
+                stream.Contains("Arts", StringComparison.OrdinalIgnoreCase) ||
+                stream.Contains("Humanities", StringComparison.OrdinalIgnoreCase) ||
+                stream.Contains("Any Stream", StringComparison.OrdinalIgnoreCase),
+            "Any Stream" =>
+                stream.Contains("Any Stream", StringComparison.OrdinalIgnoreCase),
+            "Class 10" =>
+                stream.Contains("Class 10", StringComparison.OrdinalIgnoreCase) ||
+                stream.Contains("Vocational", StringComparison.OrdinalIgnoreCase),
+            _ => true
+        };
+    }
+
+    private bool MatchesSearch(CareerProfile career)
+    {
+        if (string.IsNullOrWhiteSpace(_searchQuery))
+        {
+            return true;
+        }
+
+        var query = _searchQuery.Trim();
+
+        return career.Title.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.Code.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.Category.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.Description.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.Recommended10Plus2Stream.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.WhoItSuits.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+               career.RequiredSkills.Any(s =>
+                   s.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
+               career.EntranceExams.Any(e =>
+                   e.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
+               career.SuggestedLearningTopics.Any(t =>
+                   t.Contains(query, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private int CountByCategory(string category) =>
+        _allCareers.Count(career =>
+            string.Equals(
+                career.Category,
+                category,
+                StringComparison.OrdinalIgnoreCase));
+
+    private void ClearFilters()
+    {
+        _searchQuery = string.Empty;
+        _selectedCategory = string.Empty;
+        _selectedStreamFilter = string.Empty;
+    }
+}

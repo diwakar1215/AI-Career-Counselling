@@ -36,7 +36,7 @@ public class CareerCatalogSynchronizerTests
             .OrderBy(career => career.Code)
             .ToListAsync();
 
-        Assert.Equal(8, savedCareers.Count);
+        Assert.Equal(CareerCatalogIdentity.IdsByCode.Count, savedCareers.Count);
 
         Assert.All(
             savedCareers,
@@ -48,10 +48,12 @@ public class CareerCatalogSynchronizerTests
                         out var expectedId));
 
                 Assert.Equal(expectedId, career.Id);
+                Assert.False(string.IsNullOrWhiteSpace(career.Category));
+                Assert.NotEmpty(career.LearningResources);
             });
 
         Assert.Equal(
-            8,
+            CareerCatalogIdentity.IdsByCode.Count,
             savedCareers
                 .Select(career => career.Code)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -81,7 +83,7 @@ public class CareerCatalogSynchronizerTests
             .AsNoTracking()
             .ToListAsync();
 
-        Assert.Equal(8, savedCareers.Count);
+        Assert.Equal(CareerCatalogIdentity.IdsByCode.Count, savedCareers.Count);
     }
 
     [Fact]

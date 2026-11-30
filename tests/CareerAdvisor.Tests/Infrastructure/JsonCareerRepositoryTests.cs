@@ -1,3 +1,4 @@
+using CareerAdvisor.Core.Careers;
 using CareerAdvisor.Infrastructure.Repositories;
 using System.Text.Json.Nodes;
 
@@ -16,18 +17,24 @@ public class JsonCareerRepositoryTests
     }
 
     [Fact]
-    public async Task GetAllAsync_ReturnsExactlyEightCareersWithUniqueCodes()
+    public async Task GetAllAsync_ReturnsAllSupportedCareersWithUniqueCodes()
     {
         var repository = new JsonCareerRepository(GetCatalogPath());
 
         var careers = (await repository.GetAllAsync()).ToList();
 
-        Assert.Equal(8, careers.Count);
+        Assert.Equal(CareerCatalogIdentity.IdsByCode.Count, careers.Count);
         Assert.Equal(
             careers.Count,
             careers.Select(career => career.Code)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count());
+        Assert.All(careers, career =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(career.Category));
+            Assert.False(string.IsNullOrWhiteSpace(career.Recommended10Plus2Stream));
+            Assert.NotEmpty(career.LearningResources);
+        });
     }
 
     [Theory]
@@ -183,6 +190,26 @@ public class JsonCareerRepositoryTests
         var path = CreateModifiedCatalog(root =>
         {
             root[0]!["requiredSkills"]![1] = "c# OR java programming";
+        });
+
+        try
+        {
+            Assert.Throws<InvalidDataException>(
+                () => new JsonCareerRepository(path));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Constructor_NonHttpsLearningResource_ThrowsInvalidDataException()
+    {
+        var path = CreateModifiedCatalog(root =>
+        {
+            var resources = root[0]!["learningResources"]!.AsArray();
+            resources[0]!["url"] = "http://nptel.ac.in/";
         });
 
         try

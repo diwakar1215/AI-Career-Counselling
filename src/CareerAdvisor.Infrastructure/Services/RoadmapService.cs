@@ -363,22 +363,26 @@ public sealed class RoadmapService : IRoadmapService
         var missing = skillGap.Items
             .Where(item =>
                 item.Classification == SkillGapClassification.Missing)
-            .Select(item => new StepCandidate(
+            .Select((item, index) => new StepCandidate(
                 item.RequiredSkillName,
                 $"Build foundation: {item.RequiredSkillName}",
                 "Develop foundational academic knowledge and practice in " +
-                $"{item.RequiredSkillName} for {career.Title}."));
+                $"{item.RequiredSkillName} for {career.Title}.",
+                SelectResourceLink(career, isCertification: false, index)))
+            .ToList();
 
         var developing = skillGap.Items
             .Where(item =>
                 item.Classification ==
                 SkillGapClassification.NeedsDevelopment)
-            .Select(item => new StepCandidate(
+            .Select((item, index) => new StepCandidate(
                 item.RequiredSkillName,
                 $"Develop further: {item.RequiredSkillName}",
                 "Strengthen your current Beginner proficiency in " +
                 $"{item.RequiredSkillName} toward the Intermediate academic " +
-                "MVP baseline."));
+                "MVP baseline.",
+                SelectResourceLink(career, isCertification: false, index)))
+            .ToList();
 
         AddCandidates(
             candidates,
@@ -392,12 +396,14 @@ public sealed class RoadmapService : IRoadmapService
             developing,
             MaximumSkillGapSteps - candidates.Count);
 
-        var topics = career.SuggestedLearningTopics.Select(topic =>
+        var topics = career.SuggestedLearningTopics.Select((topic, index) =>
             new StepCandidate(
                 topic,
                 $"Study topic: {topic}",
                 $"Study and practise {topic} as a suggested learning topic " +
-                $"for {career.Title}."));
+                $"for {career.Title}.",
+                SelectResourceLink(career, isCertification: false, index)))
+            .ToList();
 
         AddCandidates(
             candidates,
@@ -406,12 +412,14 @@ public sealed class RoadmapService : IRoadmapService
             MaximumTopicSteps);
 
         var certifications = career.RecommendedCertifications.Select(
-            certification => new StepCandidate(
+            (certification, index) => new StepCandidate(
                 certification,
                 $"Explore certification: {certification}",
                 "Review the published requirements and syllabus for " +
                 $"{certification}. This is exploration guidance, not " +
-                "enrolment or a guarantee of certification or employment."));
+                "enrolment or a guarantee of certification or employment.",
+                SelectResourceLink(career, isCertification: true, index)))
+            .ToList();
 
         AddCandidates(
             candidates,
@@ -428,11 +436,69 @@ public sealed class RoadmapService : IRoadmapService
                 Order = index + 1,
                 Title = candidate.Title,
                 Description = candidate.Description,
-                ResourceLink = string.Empty,
+                ResourceLink = candidate.ResourceLink,
                 IsCompleted = false,
                 CompletedAt = null
             })
             .ToList();
+    }
+
+    private static string SelectResourceLink(
+        CareerProfile career,
+        bool isCertification,
+        int index)
+    {
+        if (career.LearningResources is null ||
+            career.LearningResources.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        var validResources = career.LearningResources
+            .Where(resource =>
+                resource is not null &&
+                !string.IsNullOrWhiteSpace(resource.Url))
+            .ToList();
+
+        if (validResources.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        if (isCertification)
+        {
+            var certificationResources = validResources
+                .Where(resource =>
+                    resource.ResourceType.Contains(
+                        "Certification",
+                        StringComparison.OrdinalIgnoreCase) ||
+                    resource.ResourceType.Contains(
+                        "Exam",
+                        StringComparison.OrdinalIgnoreCase) ||
+                    resource.ResourceType.Contains(
+                        "Official",
+                        StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (certificationResources.Count > 0)
+            {
+                return certificationResources[
+                    index % certificationResources.Count].Url.Trim();
+            }
+        }
+
+        var learningResources = validResources
+            .Where(resource =>
+                !resource.ResourceType.Contains(
+                    "Exam",
+                    StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var pool = learningResources.Count > 0
+            ? learningResources
+            : validResources;
+
+        return pool[index % pool.Count].Url.Trim();
     }
 
     private static void AddCandidates(
@@ -523,5 +589,6 @@ public sealed class RoadmapService : IRoadmapService
     private sealed record StepCandidate(
         string SourceLabel,
         string Title,
-        string Description);
+        string Description,
+        string ResourceLink);
 }

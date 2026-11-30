@@ -112,10 +112,28 @@ public sealed class LearningRoadmapValidator
                     $"{MaximumDescriptionLength} characters.");
             }
 
-            if (step.ResourceLink != string.Empty)
+            if (step.ResourceLink is null)
             {
                 validation.Errors.Add(
-                    $"{label} cannot include a generated resource link.");
+                    $"{label} resource link cannot be null.");
+            }
+            else if (step.ResourceLink.Length > 1000)
+            {
+                validation.Errors.Add(
+                    $"{label} resource link must not exceed 1000 characters.");
+            }
+            else if (step.ResourceLink.Length > 0 &&
+                     (!Uri.TryCreate(
+                          step.ResourceLink,
+                          UriKind.Absolute,
+                          out var resourceUri) ||
+                      !string.Equals(
+                          resourceUri.Scheme,
+                          Uri.UriSchemeHttps,
+                          StringComparison.OrdinalIgnoreCase)))
+            {
+                validation.Errors.Add(
+                    $"{label} resource link must be a valid HTTPS URL.");
             }
 
             if (step.IsCompleted)

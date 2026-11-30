@@ -1,6 +1,9 @@
+using System.Text.Json;
 using CareerAdvisor.Core.Models;
 using CareerAdvisor.Core.Validators;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CareerAdvisor.Infrastructure.Data;
 
@@ -138,9 +141,73 @@ public class CareerAdvisorDbContext(
             .IsRequired()
             .HasMaxLength(150);
 
+        entity.Property(career => career.Category)
+            .IsRequired()
+            .HasMaxLength(100)
+            .HasDefaultValue(string.Empty);
+
         entity.Property(career => career.Description)
             .IsRequired()
             .HasMaxLength(1000);
+
+        entity.Property(career => career.Recommended10Plus2Stream)
+            .IsRequired()
+            .HasMaxLength(200)
+            .HasDefaultValue(string.Empty);
+
+        entity.Property(career => career.WhoItSuits)
+            .IsRequired()
+            .HasMaxLength(600)
+            .HasDefaultValue(string.Empty);
+
+        entity.Property(career => career.EntranceExams)
+            .HasDefaultValueSql("'[]'");
+
+        entity.Property(career => career.EducationPathways)
+            .HasDefaultValueSql("'[]'");
+
+        entity.Property(career => career.TypicalTimeline)
+            .IsRequired()
+            .HasMaxLength(200)
+            .HasDefaultValue(string.Empty);
+
+        entity.Property(career => career.OutlookSummary)
+            .IsRequired()
+            .HasMaxLength(600)
+            .HasDefaultValue(string.Empty);
+
+        var resourceConverter = new ValueConverter<
+            List<CareerLearningResource>,
+            string>(
+            resources => JsonSerializer.Serialize(
+                resources,
+                (JsonSerializerOptions?)null),
+            json => string.IsNullOrWhiteSpace(json)
+                ? new List<CareerLearningResource>()
+                : JsonSerializer.Deserialize<List<CareerLearningResource>>(
+                      json,
+                      (JsonSerializerOptions?)null)
+                  ?? new List<CareerLearningResource>());
+
+        var resourceComparer = new ValueComparer<List<CareerLearningResource>>(
+            (left, right) =>
+                JsonSerializer.Serialize(left, (JsonSerializerOptions?)null) ==
+                JsonSerializer.Serialize(right, (JsonSerializerOptions?)null),
+            resources => JsonSerializer.Serialize(
+                resources,
+                (JsonSerializerOptions?)null).GetHashCode(),
+            resources => JsonSerializer.Deserialize<List<CareerLearningResource>>(
+                JsonSerializer.Serialize(resources, (JsonSerializerOptions?)null),
+                (JsonSerializerOptions?)null)
+                ?? new List<CareerLearningResource>());
+
+        entity.Property(career => career.LearningResources)
+            .HasConversion(resourceConverter)
+            .Metadata.SetValueComparer(resourceComparer);
+
+        entity.Property(career => career.LearningResources)
+            .IsRequired()
+            .HasDefaultValueSql("'[]'");
     }
 
     private static void ConfigureRecommendationSession(

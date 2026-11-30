@@ -802,6 +802,16 @@
                                 </span>
                                 <h3 id="@($"step-{step.Id}")">@step.Title</h3>
                                 <p>@step.Description</p>
+                                @if (!string.IsNullOrWhiteSpace(step.ResourceLink))
+                                {
+                                    <p class="step-resource">
+                                        <a href="@step.ResourceLink"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            Open learning resource ↗
+                                        </a>
+                                    </p>
+                                }
                                 <p class="step-state">
                                     <strong>
                                         @(step.IsCompleted ? "Completed" : "Not completed")

@@ -1,3 +1,4 @@
+using CareerAdvisor.Core.Careers;
 using CareerAdvisor.Core.Enums;
 using CareerAdvisor.Core.Models;
 using CareerAdvisor.Infrastructure.Data;
@@ -83,9 +84,9 @@ public sealed class Sprint2IntegrationTests
         var careers =
             (await careerService.GetAllCareersAsync()).ToList();
 
-        Assert.Equal(8, careers.Count);
+        Assert.Equal(CareerCatalogIdentity.IdsByCode.Count, careers.Count);
         Assert.Equal(
-            8,
+            CareerCatalogIdentity.IdsByCode.Count,
             careers.Select(career => career.Code)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count());

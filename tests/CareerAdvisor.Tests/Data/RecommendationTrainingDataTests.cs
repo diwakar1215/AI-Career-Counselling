@@ -160,9 +160,14 @@ public class RecommendationTrainingDataTests
                 career => career.Title,
                 StringComparer.OrdinalIgnoreCase);
 
-        Assert.Equal(
-            RecommendationFeatureSchema.CareerLabelsByCode.Count,
-            catalogueMappings.Count);
+        // The career catalogue is a superset of the ML-scored careers.
+        // The 8 IT careers supported by the ML model must all exist in the
+        // catalogue; additional Explorer-only careers may also be present.
+        Assert.True(
+            catalogueMappings.Count >= RecommendationFeatureSchema.CareerLabelsByCode.Count,
+            $"Career catalogue ({catalogueMappings.Count} entries) must contain at least " +
+            $"as many careers as the ML label schema " +
+            $"({RecommendationFeatureSchema.CareerLabelsByCode.Count} entries).");
 
         foreach (var mapping in
                  RecommendationFeatureSchema.CareerLabelsByCode)

@@ -259,6 +259,39 @@ public sealed class RoadmapServiceTests
     }
 
     [Fact]
+    public async Task Generate_PopulatesCuratedHttpsResourceLinksWhenAvailable()
+    {
+        var state = CreateState();
+        state.Career.Entity!.LearningResources =
+        [
+            new CareerLearningResource
+            {
+                Title = "NPTEL Course",
+                Provider = "NPTEL",
+                Url = "https://nptel.ac.in/",
+                ResourceType = "Free Online Courses"
+            },
+            new CareerLearningResource
+            {
+                Title = "SWAYAM Certification",
+                Provider = "SWAYAM",
+                Url = "https://swayam.gov.in/",
+                ResourceType = "Certification Guide"
+            }
+        ];
+
+        var roadmap = await CreateService(state).GenerateRoadmapAsync(
+            state.Profile.Entity!.Id,
+            state.Career.Entity.Id);
+
+        Assert.All(roadmap.Steps, step =>
+            Assert.StartsWith("https://", step.ResourceLink, StringComparison.Ordinal));
+        var certStep = roadmap.Steps.First(step =>
+            step.Title.StartsWith("Explore certification:", StringComparison.Ordinal));
+        Assert.Equal("https://swayam.gov.in/", certStep.ResourceLink);
+    }
+
+    [Fact]
     public async Task Generate_SixMissingPlusFourTopicsPlusTwoCertifications_IsBoundedAtTwelve()
     {
         var state = CreateState();
