@@ -1,0 +1,573 @@
+@page "/recommendations"
+@rendermode InteractiveServer
+
+@using CareerAdvisor.Core.Interfaces
+@using CareerAdvisor.Core.Models
+@using CareerAdvisor.Core.Recommendations
+@using StudentProfileModel = CareerAdvisor.Core.Models.StudentProfile
+@inject IStudentProfileRepository ProfileRepository
+@inject IAssessmentService AssessmentService
+@inject IRecommendationRepository RecommendationRepository
+@inject IRecommendationService RecommendationService
+
+<PageTitle>CareerIQ – Recommendations</PageTitle>
+
+<div class="recommendations-shell">
+    <header class="recommendations-header">
+        <span class="recommendations-kicker">
+            Your CareerIQ results
+        </span>
+
+        <h1>Career Recommendations</h1>
+
+        <p>
+            Explore three career paths selected from your saved profile
+            and completed career assessment.
+        </p>
+    </header>
+
+    <div class="visually-hidden" role="status" aria-atomic="true">
+        @_statusAnnouncement
+    </div>
+
+    <div>
+        @if (!string.IsNullOrWhiteSpace(_generationErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                @_generationErrorMessage
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(_generationStatusMessage))
+        {
+            <div class="alert alert-success" role="status">
+                @_generationStatusMessage
+            </div>
+        }
+
+        @if (_isLoading)
+        {
+            <section class="state-panel" role="status">
+                <div class="spinner-border text-primary"
+                     aria-hidden="true"></div>
+
+                <h2>Loading your recommendations</h2>
+
+                <p>
+                    We are checking your saved profile, assessment and
+                    previous results.
+                </p>
+            </section>
+        }
+        else if (!string.IsNullOrWhiteSpace(_errorMessage))
+        {
+            <section class="state-panel state-panel-error"
+                     role="alert">
+                <span class="state-icon" aria-hidden="true">!</span>
+
+                <h2>Recommendations could not be loaded</h2>
+
+                <p>@_errorMessage</p>
+
+                <button type="button"
+                        class="btn btn-outline-danger"
+                        @onclick="ReloadAsync">
+                    Try again
+                </button>
+            </section>
+        }
+        else if (_requiresProfile)
+        {
+            <section class="state-panel">
+                <span class="state-icon" aria-hidden="true">1</span>
+
+                <h2>Complete your student profile</h2>
+
+                <p>
+                    CareerIQ needs your programme, interests and current
+                    skills before it can generate recommendations.
+                </p>
+
+                <a class="btn btn-primary"
+                   href="/student-profile">
+                    Go to Student Profile
+                </a>
+            </section>
+        }
+        else if (_requiresAssessment)
+        {
+            <section class="state-panel">
+                <span class="state-icon" aria-hidden="true">2</span>
+
+                <h2>Complete your career assessment</h2>
+
+                <p>
+                    Answer all 15 assessment questions so the model can
+                    use your interests, skills and work preferences.
+                </p>
+
+                <a class="btn btn-primary"
+                   href="/career-assessment">
+                    Go to Career Assessment
+                </a>
+            </section>
+        }
+        else if (_session is null)
+        {
+            <section class="state-panel">
+                <span class="state-icon state-icon-ready"
+                      aria-hidden="true">✓</span>
+
+                <h2>You are ready to generate recommendations</h2>
+
+                <p>
+                    Your saved profile and completed assessment will be
+                    evaluated by the CareerIQ recommendation model.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary btn-lg"
+                        disabled="@_isGenerating"
+                        @onclick="GenerateRecommendationsAsync">
+                    @if (_isGenerating)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2"
+                              aria-hidden="true"></span>
+
+                        <span>Generating recommendations…</span>
+                    }
+                    else
+                    {
+                        <span>Generate my recommendations</span>
+                    }
+                </button>
+            </section>
+        }
+        else
+        {
+            <section class="results-heading"
+                     aria-labelledby="results-title">
+                <div>
+                    <span class="results-label">
+                        Latest model-backed results
+                    </span>
+
+                    <h2 id="results-title">
+                        Your top three career matches
+                    </h2>
+
+                    <p>
+                        Generated
+                        <time datetime="@FormatDateTimeAttribute(_session.GeneratedAt)">
+                            @FormatGeneratedAt(_session.GeneratedAt)
+                        </time>
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        disabled="@_isGenerating"
+                        @onclick="GenerateRecommendationsAsync">
+                    @if (_isGenerating)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2"
+                              aria-hidden="true"></span>
+
+                        <span>Generating…</span>
+                    }
+                    else
+                    {
+                        <span>Generate new results</span>
+                    }
+                </button>
+            </section>
+
+            <div class="recommendation-grid">
+                @foreach (var ranked in GetRankedRecommendations())
+                {
+                    var recommendation = ranked.Recommendation;
+                    var career = recommendation.Career!;
+
+                    <article class="recommendation-card"
+                             aria-labelledby="@($"career-{recommendation.Id}")">
+                        <div class="card-topline">
+                            <span class="rank-badge">
+                                #@ranked.Rank
+                            </span>
+
+                            <div class="score-block"
+                                 aria-label="@($"Model match score {FormatMatchScore(recommendation.MatchScore)}")">
+                                <span>Model match</span>
+
+                                <strong>
+                                    @FormatMatchScore(
+                                        recommendation.MatchScore)
+                                </strong>
+                            </div>
+                        </div>
+
+                        <h3 id="@($"career-{recommendation.Id}")">
+                            @career.Title
+                        </h3>
+
+                        <p class="career-description">
+                            @career.Description
+                        </p>
+
+                        <div class="match-meter">
+                            <label for="@($"score-{recommendation.Id}")">
+                                Match score
+                            </label>
+
+                            <progress id="@($"score-{recommendation.Id}")"
+                                      max="1"
+                                      value="@recommendation.MatchScore">
+                                @FormatMatchScore(
+                                    recommendation.MatchScore)
+                            </progress>
+                        </div>
+
+                        <section class="explanation">
+                            <h4>Why this career was recommended</h4>
+
+                            <p>
+                                @GetExplanation(
+                                    recommendation.Reasoning)
+                            </p>
+                        </section>
+                    </article>
+                }
+            </div>
+
+            <aside class="advisory-notice" role="note">
+                <span aria-hidden="true">ⓘ</span>
+
+                <div>
+                    <h2>Use these recommendations as guidance</h2>
+                    <p>@RecommendationDisclaimer.Text</p>
+                </div>
+            </aside>
+        }
+    </div>
+</div>
+
+@code {
+    private StudentProfileModel? _profile;
+    private RecommendationSession? _session;
+
+    private bool _isLoading = true;
+    private bool _isGenerating;
+    private bool _requiresProfile;
+    private bool _requiresAssessment;
+
+    private string _errorMessage = string.Empty;
+    private string _generationErrorMessage = string.Empty;
+    private string _generationStatusMessage = string.Empty;
+    private string _statusAnnouncement = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPageAsync();
+    }
+
+    private async Task LoadPageAsync()
+    {
+        ResetPageState();
+        _isLoading = true;
+
+        try
+        {
+            IEnumerable<StudentProfileModel> profiles =
+                await ProfileRepository.GetAllAsync();
+
+            StudentProfileModel? profile =
+                profiles.FirstOrDefault();
+
+            if (profile is null)
+            {
+                _requiresProfile = true;
+                _statusAnnouncement =
+                    "A saved student profile is required for recommendations.";
+                return;
+            }
+
+            _profile = profile;
+
+            var completedAssessment =
+                await AssessmentService
+                    .GetLatestCompletedAssessmentAsync(
+                        profile.Id);
+
+            if (completedAssessment is null)
+            {
+                _requiresAssessment = true;
+                _statusAnnouncement =
+                    "A completed career assessment is required for recommendations.";
+                return;
+            }
+
+            IEnumerable<RecommendationSession> sessions =
+                await RecommendationRepository
+                    .GetByStudentProfileIdAsync(
+                        profile.Id);
+
+            RecommendationSession? latestSession =
+                sessions.FirstOrDefault();
+
+            if (latestSession is not null)
+            {
+                try
+                {
+                    ValidateSavedSession(latestSession, profile.Id);
+                    _session = latestSession;
+                    _statusAnnouncement =
+                        "Latest saved recommendations loaded.";
+                }
+                catch (InvalidOperationException exception)
+                {
+                    _generationErrorMessage =
+                        IsApprovedLoadMessage(exception.Message)
+                            ? exception.Message
+                            : GenericLoadFailureMessage;
+                }
+            }
+            else
+            {
+                _statusAnnouncement =
+                    "Profile and assessment loaded. Recommendations are ready to generate.";
+            }
+        }
+        catch (InvalidOperationException exception)
+        {
+            _errorMessage = IsApprovedLoadMessage(exception.Message)
+                ? exception.Message
+                : GenericLoadFailureMessage;
+        }
+        catch
+        {
+            _errorMessage =
+                "Your saved recommendation information could not be " +
+                "loaded. Please try again.";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private async Task GenerateRecommendationsAsync()
+    {
+        StudentProfileModel? profile = _profile;
+
+        if (profile is null || _isGenerating)
+        {
+            return;
+        }
+
+        _generationErrorMessage = string.Empty;
+        _generationStatusMessage = string.Empty;
+        _statusAnnouncement = string.Empty;
+        _isGenerating = true;
+
+        try
+        {
+            var outcome =
+                await RecommendationService
+                    .GenerateRecommendationsWithOutcomeAsync(
+                        profile.Id);
+
+            ValidateSavedSession(outcome.Session, profile.Id);
+            _session = outcome.Session;
+            _generationStatusMessage = outcome.WasNewlyPersisted
+                ? "New career recommendations were generated and saved."
+                : "Your recommendations are unchanged, so your existing " +
+                  "saved results were kept.";
+        }
+        catch (InvalidOperationException exception)
+        {
+            _generationErrorMessage = IsApprovedGenerationMessage(
+                    exception.Message)
+                ? exception.Message
+                : GenericGenerationFailureMessage;
+        }
+        catch
+        {
+            _generationErrorMessage = GenericGenerationFailureMessage;
+        }
+        finally
+        {
+            _isGenerating = false;
+        }
+    }
+
+    private async Task ReloadAsync()
+    {
+        await LoadPageAsync();
+    }
+
+    private void ResetPageState()
+    {
+        _profile = null;
+        _session = null;
+        _requiresProfile = false;
+        _requiresAssessment = false;
+        _errorMessage = string.Empty;
+        _generationErrorMessage = string.Empty;
+        _generationStatusMessage = string.Empty;
+        _statusAnnouncement = string.Empty;
+    }
+
+    private static void ValidateSavedSession(
+        RecommendationSession session,
+        Guid expectedProfileId)
+    {
+        var recommendations = session.Recommendations;
+
+        if (expectedProfileId == Guid.Empty ||
+            session.StudentProfileId == Guid.Empty ||
+            session.StudentProfileId != expectedProfileId ||
+            session.Id == Guid.Empty ||
+            !CanPresentTimestamp(session.GeneratedAt) ||
+            recommendations is null ||
+            recommendations.Count != 3 ||
+            recommendations.Any(recommendation =>
+                recommendation is null ||
+                recommendation.Id == Guid.Empty ||
+                recommendation.RecommendationSessionId != session.Id ||
+                recommendation.Career is null ||
+                recommendation.CareerProfileId == Guid.Empty ||
+                recommendation.Career.Id !=
+                    recommendation.CareerProfileId ||
+                string.IsNullOrWhiteSpace(
+                    recommendation.Career.Title) ||
+                string.IsNullOrWhiteSpace(
+                    recommendation.Career.Description) ||
+                string.IsNullOrWhiteSpace(
+                    recommendation.Reasoning) ||
+                !double.IsFinite(recommendation.MatchScore) ||
+                recommendation.MatchScore < 0 ||
+                recommendation.MatchScore > 1) ||
+            recommendations
+                .Select(recommendation =>
+                    recommendation.CareerProfileId)
+                .Distinct()
+                .Count() != 3 ||
+            recommendations
+                .Select(recommendation =>
+                    recommendation.Id)
+                .Distinct()
+                .Count() != 3)
+        {
+            throw new InvalidOperationException(
+                "The saved recommendation results are incomplete. " +
+                "Please generate them again.");
+        }
+    }
+
+    private static bool CanPresentTimestamp(DateTime generatedAt)
+    {
+        if (generatedAt == default)
+        {
+            return false;
+        }
+
+        try
+        {
+            _ = generatedAt.ToUniversalTime();
+            _ = generatedAt.ToLocalTime();
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+        catch (OverflowException)
+        {
+            return false;
+        }
+    }
+
+    private static bool IsApprovedGenerationMessage(string message)
+    {
+        return message is
+            "A valid saved student profile is required before recommendations can be generated." or
+            "The requested student profile could not be found." or
+            "A completed career assessment is required before recommendations can be generated." or
+            "A valid saved student profile is required." or
+            "The student profile must include a programme." or
+            "The student profile contains an invalid academic level." or
+            "The completed assessment does not belong to the requested student profile." or
+            "The completed assessment must contain answers to all 15 questions." or
+            "The assessment contains duplicate question responses." or
+            "The latest saved recommendation session is invalid. No new recommendations were saved." or
+            "The generated recommendation session could not be reopened after it was saved.";
+    }
+
+    private IReadOnlyList<RankedRecommendation>
+        GetRankedRecommendations()
+    {
+        if (_session is null)
+        {
+            return [];
+        }
+
+        return _session.Recommendations
+            .OrderByDescending(recommendation =>
+                recommendation.MatchScore)
+            .ThenBy(
+                recommendation => recommendation.Career!.Title,
+                StringComparer.Ordinal)
+            .ThenBy(recommendation =>
+                recommendation.CareerProfileId)
+            .Select((recommendation, index) =>
+                new RankedRecommendation(
+                    index + 1,
+                    recommendation))
+            .ToList();
+    }
+
+    private static string GetExplanation(string reasoning)
+    {
+        return reasoning
+            .Replace(
+                RecommendationDisclaimer.Text,
+                string.Empty,
+                StringComparison.Ordinal)
+            .Trim();
+    }
+
+    private static string FormatMatchScore(double matchScore)
+    {
+        return $"{Math.Round(matchScore * 100):0}%";
+    }
+
+    private static string FormatGeneratedAt(DateTime generatedAt)
+    {
+        return generatedAt
+            .ToLocalTime()
+            .ToString("dd MMM yyyy 'at' h:mm tt");
+    }
+
+    private static string FormatDateTimeAttribute(DateTime generatedAt)
+    {
+        return generatedAt.ToUniversalTime().ToString("O");
+    }
+
+    private static bool IsApprovedLoadMessage(string message)
+    {
+        return message is
+            "The saved recommendation results are incomplete. Please generate them again.";
+    }
+
+    private sealed record RankedRecommendation(
+        int Rank,
+        CareerRecommendation Recommendation);
+
+    private const string GenericGenerationFailureMessage =
+        "CareerIQ could not generate recommendations. " +
+        "Your previous saved results have not been replaced.";
+
+    private const string GenericLoadFailureMessage =
+        "Your saved recommendation information could not be loaded. " +
+        "Please try again.";
+}
