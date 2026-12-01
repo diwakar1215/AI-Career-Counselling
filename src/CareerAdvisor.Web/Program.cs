@@ -10,26 +10,40 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var repositoryRootPath = Path.GetFullPath(
+// Resolve the data directory for both local development and Docker/Render.
+//
+// Docker/Render:
+//   /app/data
+//
+// Local development:
+//   <repository-root>/data
+//
+var localDataPath = Path.Combine(
+    builder.Environment.ContentRootPath,
+    "data");
+
+var developmentDataPath = Path.GetFullPath(
     Path.Combine(
         builder.Environment.ContentRootPath,
         "..",
-        ".."));
+        "..",
+        "data"));
+
+var dataRootPath = Directory.Exists(localDataPath)
+    ? localDataPath
+    : developmentDataPath;
 
 var careerCatalogPath = Path.Combine(
-    repositoryRootPath,
-    "data",
+    dataRootPath,
     "career-catalog.json");
 
 var recommendationModelPath = Path.Combine(
-    repositoryRootPath,
-    "data",
+    dataRootPath,
     "models",
     "career-recommendation-model.zip");
 
 var recommendationMetadataPath = Path.Combine(
-    repositoryRootPath,
-    "data",
+    dataRootPath,
     "models",
     "career-recommendation-model.metadata.json");
 
